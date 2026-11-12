@@ -1,3 +1,4 @@
+
 import Alpine from 'alpinejs';
 import Swal from 'sweetalert2';
 
@@ -8,10 +9,53 @@ Alpine.start();
 
 /*
 |--------------------------------------------------------------------------
+| Centralized flash notifications
+|--------------------------------------------------------------------------
+| Reads the flash-notifications element rendered by Blade and displays
+| one consistent SweetAlert2 toast for success, error, warning, or info.
+*/
+
+function showFlashNotification() {
+    const element = document.getElementById('flash-notifications');
+
+    if (!element) {
+        return;
+    }
+
+    const { type, message } = element.dataset;
+    const allowedTypes = ['success', 'error', 'warning', 'info'];
+
+    if (!message || !allowedTypes.includes(type)) {
+        return;
+    }
+
+    Swal.fire({
+        toast: true,
+        position: 'top-end',
+        icon: type,
+        title: message,
+        showConfirmButton: false,
+        timer: type === 'error' ? 5000 : 3500,
+        timerProgressBar: true,
+    });
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener(
+        'DOMContentLoaded',
+        showFlashNotification,
+        { once: true }
+    );
+} else {
+    showFlashNotification();
+}
+
+/*
+|--------------------------------------------------------------------------
 | Global SweetAlert2 confirmation handler
 |--------------------------------------------------------------------------
-| Any form with [data-swal-confirm] will automatically use a
-| SweetAlert2 confirmation dialog before submitting.
+| Forms using data-swal-confirm receive a confirmation dialog before
+| submitting. Existing form confirmation behavior is preserved.
 */
 
 document.addEventListener('submit', async (event) => {
@@ -21,7 +65,6 @@ document.addEventListener('submit', async (event) => {
         return;
     }
 
-    // Allow the form to submit normally after confirmation.
     if (form.dataset.swalConfirmed === 'true') {
         return;
     }
@@ -34,10 +77,10 @@ document.addEventListener('submit', async (event) => {
         icon: 'warning',
         showCancelButton: true,
         confirmButtonText: form.dataset.swalConfirmText || 'Confirm',
-        cancelButtonText: 'Cancel',
+        cancelButtonText: form.dataset.swalCancelText || 'Cancel',
         reverseButtons: true,
         focusCancel: true,
-        confirmButtonColor: '#1F6F5F',
+        confirmButtonColor: form.dataset.swalConfirmColor || '#1F6F5F',
     });
 
     if (result.isConfirmed) {

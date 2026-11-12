@@ -11,7 +11,7 @@ class ActivityLogController extends Controller
     {
         $activities = ActivityLog::with('user', 'subject')
             ->latest('created_at')
-            ->paginate(20);
+            ->paginate(10);
 
         return view('activity-logs.index', compact('activities'));
     }

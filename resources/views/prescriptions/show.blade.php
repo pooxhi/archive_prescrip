@@ -134,53 +134,32 @@
                 Edit Prescription
             </a>
 
+            
             <form
                 method="POST"
                 action="{{ route('prescriptions.destroy', $prescription) }}"
-                id="delete-prescription-form"
+                data-swal-confirm
+                data-swal-title="Move prescription to Deleted Prescriptions?"
+                data-swal-text="This prescription will be retained for {{ config('prescriptions.retention_years', 10) }} years before its scheduled permanent deletion."
+                data-swal-confirm-text="Move to Deleted Prescriptions"
+                data-swal-confirm-color="#dc2626"
             >
                 @csrf
                 @method('DELETE')
 
                 <button
-                    type="button"
-                    id="delete-prescription-button"
+                    type="submit"
                     class="rounded-xl bg-red-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700"
                 >
                     Delete
                 </button>
             </form>
 
+
         </div>
 
     </div>
 
 </div>
-
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const deleteButton = document.getElementById('delete-prescription-button');
-        const deleteForm = document.getElementById('delete-prescription-form');
-
-        if (deleteButton && deleteForm) {
-            deleteButton.addEventListener('click', function () {
-                Swal.fire({
-                    title: 'Delete prescription?',
-                    text: 'This action cannot be undone.',
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#dc2626',
-                    cancelButtonColor: '#6b7280',
-                    confirmButtonText: 'Yes, delete it',
-                    cancelButtonText: 'Cancel'
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        deleteForm.submit();
-                    }
-                });
-            });
-        }
-    });
-</script>
 
 @endsection

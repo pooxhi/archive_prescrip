@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 512 512">
+    <rect width="512" height="512" rx="100" fill="#1F6F5F"/>
+
+    <!-- Optical lens -->
+    <circle cx="215" cy="215" r="115"
+            fill="#2FA084" fill-opacity="0.25"
+            stroke="#6FCF97" stroke-width="26"/>
+
+    <!-- Prescription lines -->
+    <g fill="none"
+       stroke="#EEEEEE"
+       stroke-width="17"
+       stroke-linecap="round">
+        <path d="M165 180 H255"/>
+        <path d="M165 215 H245"/>
+        <path d="M165 250 H225"/>
+    </g>
+
+    <!-- Lens handle -->
+    <path d="M297 297 L382 382"
+          fill="none"
+          stroke="#EEEEEE"
+          stroke-width="32"
+          stroke-linecap="round"/>
+</svg>
